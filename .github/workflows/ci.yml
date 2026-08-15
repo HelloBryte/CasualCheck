@@ -35,6 +35,27 @@ jobs:
       - name: Build the web app
         run: npm run build
 
-      - name: Check the sample timesheet still reconciles
+      - name: Check the CLI still reports the sample shortfall
+        env:
+          NO_COLOR: "1"
         run: |
-          node --experimental-strip-types src/cli/check.ts examples/fortnight.csv > /dev/null
+          set +e
+          output=$(node --experimental-strip-types src/cli/check.ts examples/fortnight-underpaid.csv)
+          status=$?
+          set -e
+
+          # 0 = award met, 1 = findings reported, anything higher is a usage or
+          # I/O failure. This fixture is built to produce findings.
+          if [ "$status" -gt 1 ]; then
+            echo "CLI exited $status"
+            echo "$output"
+            exit 1
+          fi
+
+          echo "$output" | grep -q 'short \$390\.22' || {
+            echo "The sample fortnight no longer reports its known \$390.22 shortfall:"
+            echo "$output"
+            exit 1
+          }
+
+          echo "CLI reported the expected \$390.22 shortfall."
