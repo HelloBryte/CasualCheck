@@ -1,0 +1,13 @@
+# The same fortnight, with what was actually paid.
+# The employer paid a flat $34.76/hour — the correct casual base rate — for every
+# hour worked, but applied no evening, weekend or public holiday loading, and did
+# not pay the three-hour minimum engagement on the Wednesday.
+date,start,end,breaks,actual_pay,note
+2026-11-02,17:00,22:30,,191.18,Monday close
+2026-11-03,11:00,17:00,,208.56,Melbourne Cup Day
+2026-11-06,18:00,01:00,,243.32,Friday close - runs into Saturday
+2026-11-08,11:00,17:00,,208.56,
+2026-11-11,16:00,18:00,,69.52,Sent home early
+2026-11-13,18:00,23:30,,191.18,
+2026-11-14,12:00,20:00,15:30-16:00,260.70,
+2026-11-15,11:00,16:00,,173.80,

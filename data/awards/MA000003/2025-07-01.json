@@ -1,0 +1,186 @@
+{
+  "award": {
+    "code": "MA000003",
+    "title": "Fast Food Industry Award 2020"
+  },
+  "version": {
+    "effectiveFrom": "2025-07-01",
+    "effectiveTo": "2026-06-30",
+    "label": "2025-26",
+    "confidence": "published-determination",
+    "source": {
+      "instrument": "Fair Work Commission determination PR786541 — Annual Wage Review 2024-25",
+      "url": "https://www.fwc.gov.au/documents/sites/wage-reviews/2024-25/ma000003-wages-draft-2025.pdf",
+      "retrieved": "2026-08-15",
+      "clauses": "15.1 (minimum rates), A.1.1 and A.2.1 (penalty rates), A.1.2 and A.2.2 (overtime), A.3.2-A.3.4 (junior rates)"
+    },
+    "notes": "Every dollar figure in this file is transcribed from the determination. tests/data-published-tables.test.ts reproduces the award's published rate tables from these inputs, so a transcription error fails the build."
+  },
+  "ordinaryHoursPerWeek": "38",
+  "casualLoadingPercent": "25",
+  "bands": [
+    {
+      "id": "ordinary",
+      "label": "Ordinary hours",
+      "priority": 10,
+      "rule": {
+        "type": "day-time",
+        "days": ["mon", "tue", "wed", "thu", "fri"],
+        "from": "06:00",
+        "to": "22:00"
+      }
+    },
+    {
+      "id": "evening",
+      "label": "Evening work — Monday to Friday, 10:00 pm to midnight",
+      "priority": 20,
+      "rule": {
+        "type": "day-time",
+        "days": ["mon", "tue", "wed", "thu", "fri"],
+        "from": "22:00",
+        "to": "24:00"
+      }
+    },
+    {
+      "id": "after-midnight",
+      "label": "Monday to Friday — after midnight and before 6:00 am",
+      "priority": 20,
+      "rule": {
+        "type": "day-time",
+        "days": ["mon", "tue", "wed", "thu", "fri"],
+        "from": "00:00",
+        "to": "06:00"
+      }
+    },
+    {
+      "id": "saturday",
+      "label": "Saturday",
+      "priority": 30,
+      "rule": {
+        "type": "day-time",
+        "days": ["sat"],
+        "from": "00:00",
+        "to": "24:00"
+      }
+    },
+    {
+      "id": "sunday",
+      "label": "Sunday",
+      "priority": 30,
+      "rule": {
+        "type": "day-time",
+        "days": ["sun"],
+        "from": "00:00",
+        "to": "24:00"
+      }
+    },
+    {
+      "id": "public-holiday",
+      "label": "Public holiday",
+      "priority": 100,
+      "rule": {
+        "type": "public-holiday"
+      }
+    }
+  ],
+  "classifications": [
+    {
+      "id": "level-1",
+      "name": "Fast food employee level 1",
+      "weeklyRate": "1008.90",
+      "hourlyRate": "26.55",
+      "multipliers": {
+        "ordinary": { "permanent": "100", "casual": "125" },
+        "evening": { "permanent": "110", "casual": "135" },
+        "after-midnight": { "permanent": "115", "casual": "140" },
+        "saturday": { "permanent": "125", "casual": "150" },
+        "sunday": { "permanent": "125", "casual": "150" },
+        "public-holiday": { "permanent": "225", "casual": "250" }
+      }
+    },
+    {
+      "id": "level-2",
+      "name": "Fast food employee level 2",
+      "weeklyRate": "1068.40",
+      "hourlyRate": "28.12",
+      "multipliers": {
+        "ordinary": { "permanent": "100", "casual": "125" },
+        "evening": { "permanent": "110", "casual": "135" },
+        "after-midnight": { "permanent": "115", "casual": "140" },
+        "saturday": { "permanent": "125", "casual": "150" },
+        "sunday": { "permanent": "150", "casual": "175" },
+        "public-holiday": { "permanent": "225", "casual": "250" }
+      }
+    },
+    {
+      "id": "level-3-in-charge-of-one-or-none",
+      "name": "Fast food employee level 3 — in charge of one or no person",
+      "weeklyRate": "1084.90",
+      "hourlyRate": "28.55",
+      "multipliers": {
+        "ordinary": { "permanent": "100", "casual": "125" },
+        "evening": { "permanent": "110", "casual": "135" },
+        "after-midnight": { "permanent": "115", "casual": "140" },
+        "saturday": { "permanent": "125", "casual": "150" },
+        "sunday": { "permanent": "150", "casual": "175" },
+        "public-holiday": { "permanent": "225", "casual": "250" }
+      }
+    },
+    {
+      "id": "level-3-in-charge-of-two-or-more",
+      "name": "Fast food employee level 3 — in charge of 2 or more people",
+      "weeklyRate": "1098.20",
+      "hourlyRate": "28.90",
+      "multipliers": {
+        "ordinary": { "permanent": "100", "casual": "125" },
+        "evening": { "permanent": "110", "casual": "135" },
+        "after-midnight": { "permanent": "115", "casual": "140" },
+        "saturday": { "permanent": "125", "casual": "150" },
+        "sunday": { "permanent": "150", "casual": "175" },
+        "public-holiday": { "permanent": "225", "casual": "250" }
+      }
+    }
+  ],
+  "juniorRates": {
+    "clause": "15.2",
+    "adultFromAge": 21,
+    "brackets": [
+      { "label": "Under 16 years", "maxAge": 15, "percent": "40" },
+      { "label": "16 years", "maxAge": 16, "percent": "50" },
+      { "label": "17 years", "maxAge": 17, "percent": "60" },
+      { "label": "18 years", "maxAge": 18, "percent": "70" },
+      { "label": "19 years", "maxAge": 19, "percent": "80" },
+      { "label": "20 years", "maxAge": 20, "percent": "90" }
+    ]
+  },
+  "minimumEngagement": [
+    {
+      "employmentTypes": ["casual"],
+      "hours": "3",
+      "clause": "11.3",
+      "description": "The minimum daily engagement for a casual employee is 3 consecutive hours."
+    },
+    {
+      "employmentTypes": ["part-time"],
+      "hours": "3",
+      "clause": "10.2",
+      "description": "An employer must roster a part-time employee for a minimum of 3 consecutive hours on any shift."
+    }
+  ],
+  "ordinaryHoursLimits": {
+    "maxHoursPerDay": "11",
+    "maxHoursPerWeek": "38",
+    "clause": "13.5"
+  },
+  "overtime": {
+    "clause": "21",
+    "enginePricing": "flag-only",
+    "note": "Rates are recorded for completeness. CasualCheck flags days and weeks that exceed the ordinary-hours limits but does not price overtime — see README 'Deliberately out of scope'.",
+    "multipliers": {
+      "mon-sat-first-2-hours": { "permanent": "150", "casual": "175" },
+      "mon-sat-after-2-hours": { "permanent": "200", "casual": "225" },
+      "sunday": { "permanent": "200", "casual": "225" },
+      "public-holiday": { "permanent": "250", "casual": "275" }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+# A fortnight of casual shifts at a Melbourne takeaway, 2-15 November 2026.
+# Tuesday 3 November is Melbourne Cup Day, a Victorian public holiday.
+# The Friday shifts run past midnight into Saturday.
+date,start,end,breaks,note
+2026-11-02,17:00,22:30,,Monday close
+2026-11-03,11:00,17:00,,Melbourne Cup Day
+2026-11-06,18:00,01:00,,Friday close - runs into Saturday
+2026-11-08,11:00,17:00,,
+2026-11-11,16:00,18:00,,Sent home early
+2026-11-13,18:00,23:30,,
+2026-11-14,12:00,20:00,15:30-16:00,
+2026-11-15,11:00,16:00,,

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.claude/
+
+# Local environment
+.env
+.env.local
+.DS_Store
+
+# Personal documents kept alongside the project — never publish these.
+*.pdf
+!docs/**/*.pdf
