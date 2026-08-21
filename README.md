@@ -118,7 +118,7 @@ All money is integer cents. Nothing in the pricing path touches a float.
 
 ## Testing
 
-413 tests, run on Node 22 and 24 in CI.
+418 tests, run on Node 22 and 24 in CI.
 
 | Suite | What it holds down |
 |---|---|
@@ -131,6 +131,7 @@ All money is integer cents. Nothing in the pricing path touches a float.
 | `fortnight` | end to end from CSV, including reconciliation and tolerance |
 | `money` / `time` | half-up rounding, and civil dates that no timezone can shift |
 | `csv` | quoting, CRLF, and row-level error reporting |
+| `check-cli` | the CLI as a subprocess — exit codes, and that a bad `--age`/`--tolerance` fails loudly instead of silently being ignored |
 
 ## Layout
 
