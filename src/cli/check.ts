@@ -234,6 +234,31 @@ function main(): number {
     return 2;
   }
 
+  // Parsed eagerly and checked here, rather than left as `Number(...)` inline
+  // below: a non-numeric --tolerance would otherwise become NaN, and every
+  // `difference < -tolerance` comparison in the engine is silently false for
+  // NaN — so a typo would make every underpayment go unreported instead of
+  // failing loudly.
+  let age: number | undefined;
+  if (values.age !== undefined) {
+    age = Number(values.age);
+    if (!Number.isInteger(age) || age < 0) {
+      process.stderr.write(`--age must be a whole, non-negative number of years, got "${values.age}"\n`);
+      return 2;
+    }
+  }
+
+  let toleranceCents: number | undefined;
+  if (values.tolerance !== undefined) {
+    toleranceCents = Number(values.tolerance);
+    if (!Number.isInteger(toleranceCents) || toleranceCents < 0) {
+      process.stderr.write(
+        `--tolerance must be a whole, non-negative number of cents, got "${values.tolerance}"\n`,
+      );
+      return 2;
+    }
+  }
+
   let text: string;
   try {
     text = readFileSync(path, "utf8");
@@ -256,12 +281,12 @@ function main(): number {
       employee: {
         classificationId: values.classification as string,
         employmentType: values.employment as EmploymentType,
-        ...(values.age === undefined ? {} : { age: Number(values.age) }),
+        ...(age === undefined ? {} : { age }),
       },
       jurisdiction: values.jurisdiction as string,
       shifts,
       ...(values.gross === undefined ? {} : { actualGrossPay: values.gross }),
-      ...(values.tolerance === undefined ? {} : { toleranceCents: Number(values.tolerance) }),
+      ...(toleranceCents === undefined ? {} : { toleranceCents }),
     });
   } catch (error) {
     process.stderr.write(`${(error as Error).message}\n`);
