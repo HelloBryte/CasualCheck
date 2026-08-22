@@ -5,6 +5,23 @@
   "description": "Verifies a fortnight of hospitality shifts against the Fast Food Industry Award (MA000003) and flags gaps against actual pay.",
   "type": "module",
   "license": "MIT",
+  "author": "Mingkang Liu",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HelloBryte/CasualCheck.git"
+  },
+  "homepage": "https://github.com/HelloBryte/CasualCheck#readme",
+  "bugs": {
+    "url": "https://github.com/HelloBryte/CasualCheck/issues"
+  },
+  "keywords": [
+    "fair-work",
+    "award-rates",
+    "payroll",
+    "timesheet",
+    "underpayment",
+    "casual-employment"
+  ],
   "engines": {
     "node": ">=22"
   },
