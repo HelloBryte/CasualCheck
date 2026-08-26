@@ -118,7 +118,7 @@ All money is integer cents. Nothing in the pricing path touches a float.
 
 ## Testing
 
-413 tests, run on Node 22 and 24 in CI.
+414 tests, run on Node 22 and 24 in CI.
 
 | Suite | What it holds down |
 |---|---|
