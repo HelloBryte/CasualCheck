@@ -283,6 +283,20 @@ export function shiftsFromCsv(text: string): CsvParseResult {
     issues.push({ line: headerLine, column, message: `Unrecognised column "${column}" was ignored` });
   }
 
+  // A repeated column name is ambiguous about which value should win. Silently
+  // keeping one (last-in-wins, from overwriting a Record by key) would let a
+  // duplicated "date" or "start" column quietly substitute the wrong value
+  // into every row, which is exactly the kind of silent misread this reader
+  // exists to avoid.
+  const duplicates = [...new Set(header.filter((column, index) => column.length > 0 && header.indexOf(column) !== index))];
+  for (const column of duplicates) {
+    issues.push({
+      line: headerLine,
+      column,
+      message: `Column "${column}" appears more than once — the first occurrence is used, the rest are ignored`,
+    });
+  }
+
   if (issues.some((issue) => issue.message.startsWith("Missing required column"))) {
     return { shifts: [], issues };
   }
@@ -300,6 +314,7 @@ export function shiftsFromCsv(text: string): CsvParseResult {
 
     const values: Record<string, string> = {};
     for (const [index, column] of header.entries()) {
+      if (column in values) continue; // first occurrence of a duplicate column wins
       values[column] = row.cells[index] ?? "";
     }
 

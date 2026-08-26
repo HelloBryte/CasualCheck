@@ -142,3 +142,14 @@ describe("missing columns", () => {
     expect(shiftsFromCsv("date,start,end\n").issues[0]?.message).toMatch(/No shifts/);
   });
 });
+
+describe("duplicate columns", () => {
+  it("flags a repeated column instead of silently letting the last one win", () => {
+    const { shifts, issues } = shiftsFromCsv("date,start,end,start\n2026-11-02,09:00,10:00,17:00\n");
+    expect(issues.some((issue) => issue.column === "start" && /appears more than once/.test(issue.message))).toBe(
+      true,
+    );
+    // The first "start" column is authoritative, not the last.
+    expect(shifts[0]?.start).toBe("09:00");
+  });
+});
